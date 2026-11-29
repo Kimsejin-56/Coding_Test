@@ -21,7 +21,7 @@ class Solution {
     }
     
     public boolean isValid(Queue<Character> q){
-        Stack<Character> stack=new Stack<>();
+        Deque<Character> stack=new ArrayDeque<>();
         
         for(char c : q){
             if(c==')') {
