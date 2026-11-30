@@ -1,6 +1,5 @@
 import java.util.*;
 
-//8:45
 class Solution {
     public List<Integer> solution(int[] progresses, int[] speeds) {
         List<Integer> answer = new ArrayList<>();
