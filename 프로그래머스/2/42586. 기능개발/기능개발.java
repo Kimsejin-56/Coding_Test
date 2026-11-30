@@ -3,27 +3,25 @@ import java.util.*;
 class Solution {
     public List<Integer> solution(int[] progresses, int[] speeds) {
         List<Integer> answer = new ArrayList<>();
-        int days[]=new int[progresses.length];
-        int idx=0;
+        Queue<Integer> q=new ArrayDeque<>();
         
         for(int i=0; i<progresses.length; i++){
             int progress=progresses[i];
             int speed=speeds[i];
             
-            days[i]=calc(progress, speed);
+            q.offer(calc(progress, speed));
         }
         
-        int i=0;
-        while(i<days.length){
-            idx=i+1;
+        while(!q.isEmpty()){
+            int day=q.poll();
             int cnt=1;
-            while(idx<days.length && days[i]>=days[idx]){
+            
+            while(!q.isEmpty() && day>=q.peek()){
+                q.poll();
                 cnt++;
-                idx++;
             }
             
             answer.add(cnt);
-            i=idx;
         }
         
         return answer;
