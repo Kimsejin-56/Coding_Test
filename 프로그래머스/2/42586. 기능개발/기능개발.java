@@ -1,54 +1,41 @@
 import java.util.*;
 
-class Point{
-    int n,idx;
-    public Point(int n, int idx){
-        this.n=n;
-        this.idx=idx;
-    }
-}
-
+//8:45
 class Solution {
-    public int[] solution(int[] progresses, int[] speeds) {
-        List<Integer> list = new ArrayList<>();
-        Queue<Point> q=new ArrayDeque<>();
+    public List<Integer> solution(int[] progresses, int[] speeds) {
+        List<Integer> answer = new ArrayList<>();
+        int days[]=new int[progresses.length];
+        int idx=0;
         
         for(int i=0; i<progresses.length; i++){
-            q.offer(new Point(progresses[i], i));
+            int progress=progresses[i];
+            int speed=speeds[i];
             
+            days[i]=calc(progress, speed);
         }
         
-        while(!q.isEmpty()){
-            int cnt=0;
-            boolean pass=false;
-            Point p=q.poll();
-            if(p.n>=100){
+        int i=0;
+        while(i<days.length){
+            idx=i+1;
+            int cnt=1;
+            while(idx<days.length && days[i]>=days[idx]){
                 cnt++;
-                for(Point ps : q){
-                    if(p.idx>ps.idx){
-                        pass=true;
-                        break;
-                    } 
-                }
-                
-                if(pass) {
-                    q.offer(p);    
-                    continue;
-                }
-                
-                while(!q.isEmpty() && q.peek().n>=100){
-                    q.poll();
-                    cnt++;
-                }
-                list.add(cnt);
-            }else {
-                p.n+=speeds[p.idx];
-                q.offer(p);
+                idx++;
             }
+            
+            answer.add(cnt);
+            i=idx;
         }
         
-        int[] answer=new int[list.size()];
-        for(int i=0; i<answer.length; i++) answer[i]=list.get(i);
         return answer;
+    }
+    
+    public int calc(int progress, int speed){
+        int rest=100-progress;
+        int day=rest/speed;
+        
+        if(rest%speed!=0) day++;
+        
+        return day;
     }
 }
