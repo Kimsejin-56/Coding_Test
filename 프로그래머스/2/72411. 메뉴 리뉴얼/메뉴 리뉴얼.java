@@ -1,6 +1,5 @@
 import java.util.*;
 
-//7:12
 class Solution {
     static int max;
     static List<Character> list;
