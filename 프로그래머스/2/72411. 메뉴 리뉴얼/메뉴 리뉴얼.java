@@ -1,24 +1,32 @@
 import java.util.*;
 
 class Solution {
-    static int max;
-    static List<Character> list;
+    static Map<String, Integer> map;
     
     public List<String> solution(String[] orders, int[] course) {
-        List<String> answer = new ArrayList<>();
-        Set<Character> set=new HashSet<>();
+        List<String> answer=new ArrayList<>();
         
-        for(int i=0; i<orders.length; i++){
-            String str=orders[i];
-            for(int j=0; j<str.length(); j++){
-                set.add(str.charAt(j));
+        for(int size : course){
+            int max=0;
+            map=new HashMap<>();
+        
+            for(String order : orders){
+                if(order.length()<size) continue;
+                
+                char[] chars=order.toCharArray();
+                Arrays.sort(chars);
+                dfs(0, 0, new char[size], chars);
             }
-        }
-        
-        list=new ArrayList<>(set);
-        for(int i=0; i<course.length; i++){
-            max=0;
-            answer.addAll(dfs(0, 0, new char[course[i]], orders, new ArrayList<>()));
+            
+            for(String key : map.keySet()){
+                max=Math.max(max, map.get(key));
+            }
+            
+            if(max<2) continue;
+            
+             for(String key : map.keySet()){
+                if(max==map.get(key)) answer.add(key);
+            }
         }
         
         Collections.sort(answer);
@@ -26,49 +34,16 @@ class Solution {
         return answer;
     }
     
-    public List<String> dfs(int start, int depth, char[] arr, String[] orders, List<String> answer){
+    public void dfs(int start, int depth, char[] arr, char[] chars){
         if(depth==arr.length){
-            int cnt=calc(orders, arr);
-            
-            if(cnt<2) return answer;
-            if(cnt>max){
-                max=cnt;
-                answer.clear();
-                answer.add(makeStr(arr));
-            }else if(cnt==max) answer.add(makeStr(arr));
-            
-            return answer;
+            String key=new String(arr);
+            map.put(key, map.getOrDefault(key, 0)+1);
+            return;
         }
         
-        for(int i=start; i<list.size(); i++){
-            arr[depth]=list.get(i);
-            dfs(i+1, depth+1, arr, orders, answer);
+        for(int i=start; i<chars.length; i++){
+            arr[depth]=chars[i];
+            dfs(i+1, depth+1, arr, chars);
         }
-        
-        return answer;
-    }
-    
-    public int calc(String[] orders, char[] arr){
-        int total=0;
-        
-        for(int i=0; i<orders.length; i++){
-            int cnt=0;
-            
-            for(int j=0; j<arr.length; j++){
-                if(orders[i].contains(String.valueOf(arr[j]))) cnt++;
-            }
-            
-            if(cnt==arr.length) total++;
-        }
-        
-        return total;
-    }
-    
-    public String makeStr(char[] arr){
-        String str="";
-        for(char c : arr){
-            str+=c;
-        }
-        return str;
     }
 }
