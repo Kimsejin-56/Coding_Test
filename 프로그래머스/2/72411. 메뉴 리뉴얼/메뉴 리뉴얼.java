@@ -16,7 +16,6 @@ class Solution {
         }
         
         list=new ArrayList<>(set);
-        System.out.println(list);
         for(int i=0; i<course.length; i++){
             max=0;
             answer.addAll(dfs(0, 0, new char[course[i]], orders, new ArrayList<>()));
