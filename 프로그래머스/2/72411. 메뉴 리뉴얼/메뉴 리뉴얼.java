@@ -1,63 +1,76 @@
 import java.util.*;
 
+//7:12
 class Solution {
-    static List<String> list, answer;
     static int max;
-    static Map<Integer, List<String>> map;
-    public String[] solution(String[] orders, int[] course) {
-        Set<String> set=new HashSet<>();
-        map=new HashMap<>();
+    static List<Character> list;
+    
+    public List<String> solution(String[] orders, int[] course) {
+        List<String> answer = new ArrayList<>();
+        Set<Character> set=new HashSet<>();
+        
         for(int i=0; i<orders.length; i++){
-            String order=orders[i];
-            for(int j=0; j<order.length(); j++){
-                String str=String.valueOf(order.charAt(j));
-                set.add(str);
+            String str=orders[i];
+            for(int j=0; j<str.length(); j++){
+                set.add(str.charAt(j));
             }
         }
-        list=new ArrayList<>(set);
-        answer=new ArrayList<>();
         
+        list=new ArrayList<>(set);
+        System.out.println(list);
         for(int i=0; i<course.length; i++){
             max=0;
-            dfs(0, new String[course[i]], 0, orders);
-            if(max==0) continue;
-            for(String str : map.get(max)) {
-                answer.add(str);
-            }
-            map.clear();
+            answer.addAll(dfs(0, 0, new char[course[i]], orders, new ArrayList<>()));
         }
         
         Collections.sort(answer);
-        return answer.toArray(new String[0]);
+        
+        return answer;
     }
     
-    public void dfs(int depth, String[] arr, int start, String[] orders){
-        if(depth == arr.length){
-            int count=0;
-            for(int i=0; i<orders.length; i++){
-                String order=orders[i];
-                boolean pass=true;
-                for(int j=0; j<arr.length; j++){
-                    if(!order.contains(arr[j])){
-                        pass=false;
-                        break;
-                    } 
-                }
-                if(pass) count++;
+    public List<String> dfs(int start, int depth, char[] arr, String[] orders, List<String> answer){
+        if(depth==arr.length){
+            int cnt=calc(orders, arr);
+            
+            if(cnt<2) return answer;
+            if(cnt>max){
+                max=cnt;
+                answer.clear();
+                answer.add(makeStr(arr));
+            }else if(cnt==max) answer.add(makeStr(arr));
+            
+            return answer;
+        }
+        
+        for(int i=start; i<list.size(); i++){
+            arr[depth]=list.get(i);
+            dfs(i+1, depth+1, arr, orders, answer);
+        }
+        
+        return answer;
+    }
+    
+    public int calc(String[] orders, char[] arr){
+        int total=0;
+        
+        for(int i=0; i<orders.length; i++){
+            int cnt=0;
+            
+            for(int j=0; j<arr.length; j++){
+                if(orders[i].contains(String.valueOf(arr[j]))) cnt++;
             }
             
-            if(count>=2) {
-                String tmp="";
-                for(int i=0; i<arr.length; i++) tmp+=arr[i];
-                max=Math.max(max, count);
-                map.putIfAbsent(count, new ArrayList<>());
-                map.get(count).add(tmp);
-            }
-        } else{
-            for(int i=start; i<list.size(); i++){
-                arr[depth]=list.get(i);
-                dfs(depth+1, arr, i+1, orders);
-            }
+            if(cnt==arr.length) total++;
         }
+        
+        return total;
+    }
+    
+    public String makeStr(char[] arr){
+        String str="";
+        for(char c : arr){
+            str+=c;
+        }
+        return str;
     }
 }
