@@ -13,11 +13,10 @@ public class Main{
 		 }
 		 
 		 for(int i=n-1; i>=0; i--) {
-			 if(k<coin[i]) continue;
+			 answer+=k/coin[i];
+			 k%=coin[i];
 			 
-			 k-=coin[i];
-			 answer++;
-			 i++;
+			 if(k==0) break;
 		 }
 		 
 		 System.out.println(answer);
