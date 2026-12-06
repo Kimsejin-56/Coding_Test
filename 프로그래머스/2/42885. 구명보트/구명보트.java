@@ -11,11 +11,6 @@ class Solution {
             boolean pass=false;
             
             while(i<idx){
-                if(people[idx]==0){
-                    idx--;
-                    continue;
-                }
-                
                 if(people[i]+people[idx]<=limit){
                     answer++;
                     people[idx]=0;
