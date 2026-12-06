@@ -8,14 +8,10 @@ class Solution {
         Arrays.sort(people);
         
         while(lt<=rt){
-            if(people[lt]+people[rt]<=limit){
-                answer++;
-                rt--;
-                lt++;
-            }else{
-                rt--;
-                answer++;
-            }
+            if(people[lt]+people[rt]<=limit) lt++;
+            
+            rt--;
+            answer++;
         }
             
         return answer;
