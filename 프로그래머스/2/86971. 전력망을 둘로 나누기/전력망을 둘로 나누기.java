@@ -31,27 +31,21 @@ class Solution {
     }
 
     public int calc(int n){
-        boolean[] visited=new boolean[n+1];
-        int cnt1=bfs(1, visited);
+        int cnt1=bfs(1);
         int cnt2=n-cnt1;
         return Math.abs(cnt1-cnt2);
     }
 
-    public int bfs(int start, boolean[] visited){
+    public int bfs(int start){
         Queue<Integer> q=new ArrayDeque<>();
         Set<Integer> set=new HashSet<>();
-        visited[start]=true;
         q.offer(start);
         set.add(start);
 
         while(!q.isEmpty()){
             int num=q.poll();
             for(int i : connect.get(num)){
-                if(visited[i]) continue;
-
-                q.offer(i);
-                visited[i]=true;
-                set.add(i);
+                if(set.add(i)) q.offer(i);
             }
         }
 
