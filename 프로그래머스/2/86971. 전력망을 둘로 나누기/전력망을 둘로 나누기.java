@@ -14,8 +14,7 @@ class Solution {
             connect.get(arr[1]).add(arr[0]);
         }
 
-        for(int i=0; i<wires.length; i++){
-            int[] wire = wires[i];
+        for(int[] wire : wires){
             int con1=wire[0];
             int con2=wire[1];
 
@@ -34,15 +33,7 @@ class Solution {
     public int calc(int n){
         boolean[] visited=new boolean[n+1];
         int cnt1=bfs(1, visited);
-        int cnt2=0;
-
-        for(int i=1; i<=visited.length; i++){
-            if(visited[i]) continue;
-
-            cnt2=bfs(i, visited);
-            break;
-        }
-
+        int cnt2=n-cnt1;
         return Math.abs(cnt1-cnt2);
     }
 
