@@ -2,7 +2,6 @@ import java.util.*;
 
 class Solution {
     public int solution(String str1, String str2) {
-        int answer = 0;
         String s1=str1.toLowerCase();
         String s2=str2.toLowerCase();
         Map<String, Integer> map1=new HashMap<>();
@@ -47,8 +46,6 @@ class Solution {
         if(intersection==0 && union==0) d=1;
         else d=(double)intersection/union;
 
-        answer=(int)Math.floor(d*65536);
-
-        return answer;
+        return (int)Math.floor(d*65536);
     }
 }
