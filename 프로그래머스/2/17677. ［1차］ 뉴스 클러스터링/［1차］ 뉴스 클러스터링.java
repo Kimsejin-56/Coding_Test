@@ -4,34 +4,8 @@ class Solution {
     public int solution(String str1, String str2) {
         String s1=str1.toLowerCase();
         String s2=str2.toLowerCase();
-        Map<String, Integer> map1=new HashMap<>();
-        Map<String, Integer> map2=new HashMap<>();
-
-        for(int i=0; i<s1.length()-1; i++){
-            String tmp=s1.substring(i, i+2);
-            boolean pass=false;
-            for(char c : tmp.toCharArray()){
-                if(Character.isAlphabetic(c)) continue;
-
-                pass=true;
-                break;
-            }
-
-            if(!pass) map1.put(tmp, map1.getOrDefault(tmp, 0)+1);
-        }
-
-        for(int i=0; i<s2.length()-1; i++){
-            String tmp=s2.substring(i, i+2);
-            boolean pass=false;
-            for(char c : tmp.toCharArray()){
-                if(Character.isAlphabetic(c)) continue;
-
-                pass=true;
-                break;
-            }
-
-            if(!pass) map2.put(tmp, map2.getOrDefault(tmp, 0)+1);
-        }
+        Map<String, Integer> map1=makeMap(s1);
+        Map<String, Integer> map2=makeMap(s2);
 
         int intersection=0;
         int union=0;
@@ -47,5 +21,22 @@ class Solution {
         else d=(double)intersection/union;
 
         return (int)Math.floor(d*65536);
+    }
+
+    public Map<String, Integer> makeMap(String s){
+        Map<String, Integer> map=new HashMap<>();
+        for(int i=0; i<s.length()-1; i++){
+            String tmp=s.substring(i, i+2);
+            boolean pass=false;
+            for(char c : tmp.toCharArray()){
+                if(Character.isAlphabetic(c)) continue;
+
+                pass=true;
+                break;
+            }
+
+            if(!pass) map.put(tmp, map.getOrDefault(tmp, 0)+1);
+        }
+        return map;
     }
 }
