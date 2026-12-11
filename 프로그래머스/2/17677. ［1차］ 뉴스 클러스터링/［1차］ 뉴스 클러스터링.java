@@ -36,24 +36,17 @@ class Solution {
 
         int intersection=0;
         int union=0;
-        for(String key1 : map1.keySet()){
-            for(String key2 : map2.keySet()){
-                if(!key1.equals(key2)) continue;
-
-                intersection+=Math.min(map1.get(key1), map2.get(key2));
-            }
-        }
-
         Set<String> set=new HashSet<>(map1.keySet());
         set.addAll(map2.keySet());
         for(String s : set){
+            intersection+=Math.min(map1.getOrDefault(s, 0), map2.getOrDefault(s, 0));
             union+=Math.max(map1.getOrDefault(s, 0), map2.getOrDefault(s, 0));
         }
 
         double d;
         if(intersection==0 && union==0) d=1;
         else d=(double)intersection/union;
-        
+
         answer=(int)Math.floor(d*65536);
 
         return answer;
