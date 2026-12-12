@@ -4,7 +4,6 @@ class Solution {
     static List<String> list;
     
     public int solution(String[][] relation) {
-        int answer = 0;
         list=new ArrayList<>();
         int len=relation[0].length;
         
