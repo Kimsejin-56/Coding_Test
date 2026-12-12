@@ -1,7 +1,7 @@
 import java.util.*;
 
 class Solution {
-    static List<String> list;
+    static List<Set<Integer>> list;
     
     public int solution(String[][] relation) {
         list=new ArrayList<>();
@@ -16,26 +16,17 @@ class Solution {
     
     public void dfs(int depth, int start, int[] arr, int len, String[][] relation){
         if(depth==arr.length){
-            if(isAnswer(relation, arr)) {
-                String str="";
-                for(int i=0; i<arr.length; i++){
-                    str+=arr[i];
-                    if(i!=arr.length-1) str+=":";
-                }
-                
-                for(String s : list){
-                    String[] strs=s.split(":");
-                    int cnt=0;
-                    
-                    for(String c : strs){
-                        if(str.contains(c)) cnt++;
-                    }
-                    
-                    if(cnt==strs.length) return;
-                }
-                
-                list.add(str);
+            Set<Integer> cur=new HashSet<>();
+            for(int num : arr){
+                cur.add(num);
             }
+            
+            for(Set<Integer> set : list){
+                if(cur.containsAll(set)) return;
+            }
+            
+            if(isAnswer(relation, arr)) list.add(cur);
+            
             return;
         }
         
@@ -46,18 +37,15 @@ class Solution {
     }
     
     public boolean isAnswer(String[][] relation, int[] arr){
-        Map<String, Integer> map=new HashMap<>();
-        for(int i=0; i<relation.length; i++){
-            String[] row=relation[i];
+        Set<String> set=new HashSet<>();
+        for(String[] row : relation){
             String str="";
             
-            for(int j=0; j<arr.length; j++){
-                str+=row[arr[j]];
-                if(j!=arr.length-1) str+=":";
+            for(int num : arr){
+                str+=row[num]+":";
             }
             
-            map.put(str, map.getOrDefault(str, 0)+1);
-            if(map.get(str)>1) return false;
+            if(!set.add(str)) return false;
         }
         return true;    
     }
