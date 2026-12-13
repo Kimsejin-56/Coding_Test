@@ -2,39 +2,42 @@ import java.util.*;
 
 class Solution {
     public int solution(int n, int[] lost, int[] reserve) {
-        List<Integer> lList=new ArrayList<>();
-        List<Integer> rList=new ArrayList<>();
+        int answer = 0;
+        List<Integer> lostList=new ArrayList<>();
+        List<Integer> reserveList=new ArrayList<>();
         
         for(int num : lost){
-            lList.add(num);
+            lostList.add(num);
         }
-
+        
         for(int num : reserve){
-            rList.add(num);
+            reserveList.add(num);
         }
         
-        for(Integer num : new ArrayList<>(lList)){
-            if(rList.contains(num)){
-                lList.remove(num);
-                rList.remove(num);
-            }
-        }
-        
-        
-        lList.sort((a,b) -> a-b);
-        rList.sort((a,b) -> a-b);
-        
-        for(int num : rList){
-            if(lList.contains(num-1)){
-                lList.remove(Integer.valueOf(num-1));
-                continue;
-            }
+        for(int num : lost){
+            if(!reserveList.contains(num)) continue;
             
-            if(lList.contains(num+1)){
-                lList.remove(Integer.valueOf(num+1));
-            }
+            lostList.remove(Integer.valueOf(num));
+            reserveList.remove(Integer.valueOf(num));
         }
         
-        return n-lList.size();
+        Collections.sort(lostList);
+        Collections.sort(reserveList);
+        
+        for(Integer num : reserveList){
+            for(Integer i : lostList){
+                if(num-1==i){
+                    lostList.remove(i);
+                    break;
+                }
+                
+                if(num+1==i){
+                    lostList.remove(i);
+                    break;
+                }
+            }
+        }
+                
+        return n-lostList.size();
     }
 }
