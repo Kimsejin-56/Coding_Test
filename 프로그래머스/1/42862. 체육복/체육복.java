@@ -2,7 +2,6 @@ import java.util.*;
 
 class Solution {
     public int solution(int n, int[] lost, int[] reserve) {
-        int answer = 0;
         List<Integer> lostList=new ArrayList<>();
         List<Integer> reserveList=new ArrayList<>();
         
