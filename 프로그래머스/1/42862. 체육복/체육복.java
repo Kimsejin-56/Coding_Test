@@ -24,17 +24,9 @@ class Solution {
         Collections.sort(reserveList);
         
         for(Integer num : reserveList){
-            for(Integer i : lostList){
-                if(num-1==i){
-                    lostList.remove(i);
-                    break;
-                }
-                
-                if(num+1==i){
-                    lostList.remove(i);
-                    break;
-                }
-            }
+            if(lostList.remove(Integer.valueOf(num-1))) continue;
+            
+            lostList.remove(Integer.valueOf(num+1));
         }
                 
         return n-lostList.size();
