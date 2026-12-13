@@ -1,6 +1,5 @@
 import java.util.*;
 
-//19 31:
 class Solution {
     public String solution(String number, int k) {
         Deque<Character> stack=new ArrayDeque<>();
