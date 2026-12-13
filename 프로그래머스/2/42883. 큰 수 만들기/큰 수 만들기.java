@@ -1,22 +1,30 @@
 import java.util.*;
 
+//19 31:
 class Solution {
     public String solution(String number, int k) {
-        char[] arr=new char[number.length()];
-        int idx=0;
-        int cnt=k;
-
-        for(char c : number.toCharArray()){
-            while(cnt>0 && idx>0 && arr[idx-1]<c){
-                idx--;
-                cnt--;
+        Deque<Character> stack=new ArrayDeque<>();
+        
+        for(char num : number.toCharArray()){
+            
+            while(k>0 && !stack.isEmpty() && num>stack.peek()){
+                stack.pop();
+                k--;
             }
-
-            arr[idx++]=c;
+            
+            stack.push(num);
         }
-
-        idx-=cnt;
-
-        return new String(arr, 0, idx);
+        
+        while(k>0){
+            stack.pop();
+            k--;
+        }
+        
+        char[] answer=new char[stack.size()];
+        for(int i=answer.length-1; i>=0; i--) {
+            answer[i]=stack.pop();
+        }
+        
+        return new String(answer);
     }
 }
