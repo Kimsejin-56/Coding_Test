@@ -1,6 +1,5 @@
 import java.util.*;
 
-//7:23
 class Solution {
     public int[] solution(int[] prices) {
         int[] answer = new int[prices.length];
