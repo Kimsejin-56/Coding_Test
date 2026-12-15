@@ -9,10 +9,6 @@ class Task{
         this.start=start;
         this.time=time;
     }
-
-    public String toString(){
-        return name+" "+start+" "+time;
-    }
 }
 
 class Solution {
@@ -23,8 +19,7 @@ class Solution {
         int idx=0;
 
         for(String[] arr : plans){
-            int t=getTime(arr[1]);
-            list.add(new Task(arr[0], t, Integer.parseInt(arr[2])));
+            list.add(new Task(arr[0], getTime(arr[1]), Integer.parseInt(arr[2])));
         }
 
         list.sort((a,b) -> a.start-b.start);
