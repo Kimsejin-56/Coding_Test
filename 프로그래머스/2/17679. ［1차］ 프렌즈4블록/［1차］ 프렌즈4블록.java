@@ -1,85 +1,87 @@
 import java.util.*;
 
 class Solution {
-    public int solution(int m, int n, String[] sboard) {
-        int answer = 0;
-        char[][] board=new char[m][n];
-        
+    static int answer;
+    static boolean pass;
+
+    public int solution(int m, int n, String[] board) {
+        answer = 0;
+        pass=true;
+        char[][] arr=new char[m][n];
         for(int i=0; i<m; i++){
-            String str=sboard[i];
-            for(int j=0; j<n; j++){
-                board[i][j]=str.charAt(j);         
-            }
+            String str=board[i];
+            arr[i]=str.toCharArray();
+        }
+
+        while(pass){
+            pass=false;
+            arr=breakBlock(m, n, arr);
+            arr=down(m, n, arr);
         }
         
-        //배열 복사
-        char[][] cboard=new char[m][];
-        boolean change=true;
-        while(change){
-            for(int b=0; b<m; b++){
-                cboard[b]=Arrays.copyOf(board[b], board[b].length);
-            }
-            change=false;
-            
-            for(int i=0; i<m-1; i++){
-                for(int j=0; j<n-1; j++){
-                    char ch = board[i][j];
-                    if(ch=='0') continue;
-                    boolean pass=true;
-                    
-                    for(int r=0; r<2; r++){
-                        for(int c=0; c<2; c++){
-                            if(ch != board[i+r][j+c]){
-                                pass=false;
-                                break;
-                            }
-                            if(!pass) break;
-                        }
-                    }
-                
-                    if(pass){
-                        change=true;
-                        for(int r=0; r<2; r++){
-                            for(int c=0; c<2; c++){
-                                cboard[i+r][j+c]='0';
-                            }
-                            System.out.println();
-                        }
-                    }
-                }
-            }
-            
-            for(int b=0; b<m; b++){
-                board[b]=Arrays.copyOf(cboard[b], cboard[b].length);
-            }
-            
-            down(board, n, m);
-        }        
-        
-        for(int di=0; di<m; di++){
-            for(int dj=0; dj<n; dj++){
-                if(board[di][dj]=='0') answer++;
-            }
-        }
         return answer;
     }
-    
-    public void down(char[][] board, int n, int m){
-        for(int j=0; j<n; j++){
-            boolean pass=false;
-            int idx=-1;
-            
-            for(int i=m-1; i>=0; i--){
-                if(board[i][j]=='0' && !pass){
+
+    public char[][] down(int m, int n, char[][] arr){
+        char[][] tmp=new char[m][n];
+        for(int i=0; i<n; i++){
+            Deque<Character> stack=new ArrayDeque<>();
+            for(int j=0; j<m; j++){
+                if(arr[j][i]=='0') continue;
+                stack.push(arr[j][i]);
+            }
+
+            for(int j=m-1; j>=0; j--){
+                if(stack.isEmpty()) break;
+
+                tmp[j][i]=stack.pop();
+            }
+        }
+
+        return tmp;
+    }
+
+    public char[][] breakBlock(int m, int n, char[][] arr){
+        char[][] chars=new char[2][2];
+        char[][] copy=new char[m][n];
+        for(int i=0; i<m-1; i++){
+            for(int j=0; j<n-1; j++){
+                if(arr[i][j]=='\u0000') continue;
+
+                for(int x=i; x<i+2; x++){
+                    for(int y=j; y<j+2; y++){
+                        chars[x-i][y-j]=arr[x][y];
+                    }
+                }
+
+                char c=chars[0][0];
+                int cnt=0;
+                for(int x=0; x<2; x++){
+                    for(int y=0; y<2; y++){
+                        if(c==chars[x][y]) cnt++;
+                    }
+                }
+
+                if(cnt==4){
                     pass=true;
-                    idx=i;
-                } else if(board[i][j]!='0' && pass){
-                    char tmp=board[i][j];
-                    board[i][j]=board[idx][j];
-                    board[idx][j]=tmp;
-                    idx--;
+                    for(int x=i; x<i+2; x++){
+                        for(int y=j; y<j+2; y++){
+                            copy[x][y]='0';
+                        }
+                    }
                 }
             }
         }
+
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(copy[i][j]=='0') {
+                    arr[i][j]='0';
+                    answer++;
+                }
+            }
+        }
+
+        return arr;
     }
 }
