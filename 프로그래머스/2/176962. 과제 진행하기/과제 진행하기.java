@@ -2,76 +2,75 @@ import java.util.*;
 
 class Task{
     String name;
-    int start, time, work;
-    
+    int start, time, remain;
+
     public Task(String name, int start, int time){
         this.name=name;
         this.start=start;
         this.time=time;
-        this.work=0;
+        this.remain=time;
+    }
+
+    public String toString(){
+        return name+" "+start+" "+time;
     }
 }
 
 class Solution {
     public String[] solution(String[][] plans) {
-        int n=plans.length;
-        String[] answer = new String[n];
-        List<Task> order=new ArrayList<>();
-        Deque<Task> s=new ArrayDeque<>();
+        String[] answer = new String[plans.length];
+        Deque<Task> stack=new ArrayDeque<>();
+        List<Task> list=new ArrayList<>();
         int idx=0;
-        
-        for(int i=0; i<n; i++){
-            String name=plans[i][0];
-            int start=getNum(plans[i][1]);
-            int m=Integer.parseInt(plans[i][2]);
-            
-            Task t=new Task(name, start, m);
-            order.add(t);
+
+        for(String[] arr : plans){
+            int t=getTime(arr[1]);
+            list.add(new Task(arr[0], t, Integer.parseInt(arr[2])));
         }
-        
-        order.sort((a, b) -> a.start-b.start);
-                
-        for(int i=1; i<n; i++){
-            Task cur=order.get(i-1);
-            Task next=order.get(i);
-            int diff=next.start-cur.start;
-            
-            if(diff>=cur.time){
-                int rest=diff-cur.time;
-                answer[idx++]=cur.name;
-                
-                while(rest>0 && !s.isEmpty()){
-                    Task prev=s.pop();
-                    if(prev.work>rest){
-                        prev.work-=rest;
-                        rest=0;
-                        s.push(prev);
-                    }else{
-                        rest-=prev.work;
-                        answer[idx++]=prev.name;
-                    }
-                }
-                
+
+        list.sort((a,b) -> a.start-b.start);
+        System.out.println(list);
+
+        for(int i=0; i<list.size()-1; i++){
+            Task cur=list.get(i);
+            Task next=list.get(i+1);
+            int t=next.start-cur.start;
+
+            if(t<=cur.time){
+                cur.time-=t;
+                if(cur.time==0) answer[idx++]=cur.name;
+                else stack.push(cur);
             }else{
-                cur.work=cur.time-diff;
-                s.push(cur);
+                t-=cur.time;
+                answer[idx++]=cur.name;
+                while(!stack.isEmpty() && t>0){
+                    Task prev=stack.pop();
+                    prev.time-=t;
+                    if(prev.time<=0){
+                        answer[idx++]=prev.name;
+                        t=Math.abs(prev.time);
+                        continue;
+                    }
+
+                    t=0;
+                    stack.push(prev);
+                }
             }
         }
-        
-        answer[idx++]=order.get(n-1).name;
-        
-        while(!s.isEmpty()){
-            answer[idx++]=s.pop().name;
+
+        answer[idx++]=list.get(list.size()-1).name;
+        while(!stack.isEmpty()){
+            answer[idx++]=stack.pop().name;
         }
-        
+
         return answer;
     }
-    
-    public int getNum(String str){
-        String[] arr=str.split(":");
-        int h=Integer.parseInt(arr[0]);
-        int m=Integer.parseInt(arr[1]);
-        
-        return h*60+m;
+
+    public int getTime(String time){
+        int t=0;
+        String[] arr=time.split(":");
+        t+=Integer.parseInt(arr[0])*60;
+        t+=Integer.parseInt(arr[1]);
+        return t;
     }
 }
