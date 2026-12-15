@@ -11,7 +11,7 @@ class Solution {
             int player=players[i];
             int plus=player/m;
 
-            while(!q.isEmpty() && t-q.peek()[1]>=k){
+            if(!q.isEmpty() && t-q.peek()[1]>=k){
                 server-=q.poll()[0];
             }
 
