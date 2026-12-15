@@ -18,12 +18,16 @@ class Solution {
             arr=breakBlock(m, n, arr);
             arr=down(m, n, arr);
         }
-        
+
         return answer;
     }
 
     public char[][] down(int m, int n, char[][] arr){
         char[][] tmp=new char[m][n];
+        for(char[] c : tmp){
+            Arrays.fill(c, '0');
+        }
+
         for(int i=0; i<n; i++){
             Deque<Character> stack=new ArrayDeque<>();
             for(int j=0; j<m; j++){
@@ -46,7 +50,7 @@ class Solution {
         char[][] copy=new char[m][n];
         for(int i=0; i<m-1; i++){
             for(int j=0; j<n-1; j++){
-                if(arr[i][j]=='\u0000') continue;
+                if(arr[i][j]=='0') continue;
 
                 for(int x=i; x<i+2; x++){
                     for(int y=j; y<j+2; y++){
