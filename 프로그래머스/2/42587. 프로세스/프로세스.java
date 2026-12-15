@@ -3,33 +3,36 @@ import java.util.*;
 class Solution {
     public int solution(int[] priorities, int location) {
         int answer = 0;
-        Queue<Integer> q=new ArrayDeque<>();
-        Map<Integer, Integer> cnt=new HashMap<>();
-        List<Integer> sort=new ArrayList<>();
-        int[] arr=new int[priorities.length];
-
+        int[] exit=new int[priorities.length];
+        int idx=0;
+        Queue<int[]> q=new ArrayDeque<>();
         for(int i=0; i<priorities.length; i++){
-            cnt.put(priorities[i], cnt.getOrDefault(priorities[i], 0)+1);
-            q.offer(i);
-            if(!sort.contains(priorities[i])) sort.add(priorities[i]);
+            q.offer(new int[]{priorities[i], i});
         }
-
-        Collections.sort(sort, Collections.reverseOrder());
 
         while(!q.isEmpty()){
-            int name=q.poll();
-            int cur=priorities[name];
-            int max=sort.get(0);
-            if(cur==max) {
-                answer++;
-                arr[name]=answer;
-                cnt.put(max, cnt.get(max)-1);
-                if(cnt.get(max)==0){
-                    sort.remove(0);
-                }
-            }else q.offer(name);
+            int[] arr=q.poll();
+            if(isOut(q, arr[0])){
+                exit[idx++]=arr[1];
+                continue;
+            }
+            q.offer(arr);
         }
 
-        return arr[location];
+        for(int i=0; i<exit.length; i++){
+            if(location==exit[i]) {
+                answer=i+1;
+                break;
+            }
+        }
+
+        return answer;
+    }
+
+    public boolean isOut(Queue<int[]> q, int num){
+        for(int[] p : q){
+            if(num<p[0]) return false;
+        }
+        return true;
     }
 }
