@@ -28,31 +28,28 @@ class Solution {
         }
 
         list.sort((a,b) -> a.start-b.start);
-        System.out.println(list);
 
         for(int i=0; i<list.size()-1; i++){
             Task cur=list.get(i);
             Task next=list.get(i+1);
             int t=next.start-cur.start;
 
-            if(t<=cur.time){
+            if(t<cur.time){
                 cur.time-=t;
-                if(cur.time==0) answer[idx++]=cur.name;
-                else stack.push(cur);
+                stack.push(cur);
             }else{
                 t-=cur.time;
                 answer[idx++]=cur.name;
-                while(!stack.isEmpty() && t>0){
-                    Task prev=stack.pop();
-                    prev.time-=t;
-                    if(prev.time<=0){
-                        answer[idx++]=prev.name;
-                        t=Math.abs(prev.time);
-                        continue;
-                    }
 
-                    t=0;
-                    stack.push(prev);
+                while(!stack.isEmpty() && t>0){
+                    Task prev=stack.peek();
+                    if(prev.time<=t){
+                        t-=prev.time;
+                        answer[idx++]=stack.pop().name;
+                    }else {
+                        prev.time-=t;
+                        t=0;
+                    }
                 }
             }
         }
