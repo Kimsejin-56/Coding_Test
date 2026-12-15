@@ -2,13 +2,12 @@ import java.util.*;
 
 class Task{
     String name;
-    int start, time, remain;
+    int start, time;
 
     public Task(String name, int start, int time){
         this.name=name;
         this.start=start;
         this.time=time;
-        this.remain=time;
     }
 
     public String toString(){
