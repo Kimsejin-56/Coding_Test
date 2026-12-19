@@ -51,45 +51,41 @@ public class Main {
         		answer++;
         	}
     		
-        	if(isDust(p)) {
-        		for(int i=0; i<4; i++) {
-        			p.oSpin();
-            		int nx=p.x+dx[p.d];
-            		int ny=p.y+dy[p.d];
+    		boolean move=false;
+    		
+        	for(int i=0; i<4; i++) {
+        		p.oSpin();
+            	int nx=p.x+dx[p.d];
+            	int ny=p.y+dy[p.d];
             		
-            		if(nx>=0 && nx<n && ny>=0 && ny<m && board[nx][ny]==0) {
-            			p.x=nx;
-            			p.y=ny;
-            			break;
-            		}
-        		}
-        	}else {
-        		int dir=0;
-        		if(p.d==0) dir=2;
-        		else if(p.d==2) dir=0;
-        		else if(p.d==1) dir=3;
-        		else if(p.d==3) dir=1;
-        		
-        		int nx=p.x+dx[dir];
-        		int ny=p.y+dy[dir];
-        		
-        		if(nx<0 || ny<0 || nx>=n || ny>=m || board[nx][ny]==1) return;
-        		else {
-        			p.x=nx;
-        			p.y=ny;
-        		}
+            	if(isRange(nx, ny) && board[nx][ny]==0) {
+            		p.x=nx;
+            		p.y=ny;
+            		move=true;
+            		break;
+            	}
         	}
+        	
+        	if(move) continue;
+        	
+        	
+        	int dir=0;
+        	if(p.d==0) dir=2;
+        	else if(p.d==2) dir=0;
+        	else if(p.d==1) dir=3;
+        	else if(p.d==3) dir=1;
+        		
+        	int nx=p.x+dx[dir];
+        	int ny=p.y+dy[dir];
+        		
+        	if(!isRange(nx, ny) || board[nx][ny]==1) return;
+        		
+        	p.x=nx;
+        	p.y=ny;
     	}
     }
     
-    static boolean isDust(Point p) {
-    	for(int i=0; i<4; i++) {
-    		int nx=p.x+dx[i];
-    		int ny=p.y+dy[i];
-    		
-    		if(nx<0 || ny<0 || nx>=n || ny>=m) continue;
-    		if(board[nx][ny]==0) return true;
-    	}
-    	return false;
+    static boolean isRange(int x, int y) {
+    	return x>=0 && y>=0 && x<n && y<m;
     }
 }
