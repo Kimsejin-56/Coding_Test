@@ -39,26 +39,10 @@ public class Main {
     static void spin(int num, int dir, boolean[] visited, boolean[] diff) {
     	visited[num]=true;
     	
-    	if(dir==1) {
-    		dir(num);
-    		if(num-1>=0 && diff[num-1] && !visited[num-1]) spin(num-1, -1, visited, diff);
-    		if(num+1<4 && diff[num] && !visited[num+1]) spin(num+1, -1, visited, diff);
-    	}else {
-    		odir(num);
-    		if(num-1>=0 && diff[num-1] && !visited[num-1]) spin(num-1, 1, visited, diff);
-    		if(num+1<4 && diff[num] && !visited[num+1]) spin(num+1, 1, visited, diff);
-    	}
-    }
-    
-    static void dir(int num) {
-    	int del=list.get(num).get(7);
-    	list.get(num).remove(7);
-    	list.get(num).add(0, del);
-    }
-    
-    static void odir(int num) {
-    	int del=list.get(num).get(0);
-    	list.get(num).remove(0);
-    	list.get(num).add(del);
+    	Collections.rotate(list.get(num), dir);
+    	int ndir=dir*-1;
+    	
+    	if(num-1>=0 && diff[num-1] && !visited[num-1]) spin(num-1, ndir, visited, diff);	
+    	if(num+1<4 && diff[num] && !visited[num+1]) spin(num+1, ndir, visited, diff);
     }
 }
