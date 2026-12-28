@@ -11,7 +11,7 @@ public class Main {
     	r=sc.nextInt();
     	c=sc.nextInt();
     	n=sc.nextInt();
-    	t=0;
+    	t=1;
     	board=new int[r][c];
     	
     	sc.nextLine();
@@ -25,14 +25,15 @@ public class Main {
     		}
     	}
     	
-    	while(t<n) {
+    	while(t<=n) {
     		upTime();
-    		t++;
     		
     		if(t>1) {
     			appendBomb();
     			explode();
     		}
+    		
+    		t++;
     	}
     	
     	for(int i=0; i<r; i++) {
