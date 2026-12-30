@@ -27,7 +27,7 @@ public class Main {
     		findHole();
     		deleteCheese();
     		count();
-    		if(exit()) break;
+    		if(cnt.get(t)==0) break;
     		t++;
     	}
     	
@@ -71,20 +71,20 @@ public class Main {
     
     static void findHole() {
     	boolean[][] visited=new boolean[n][m];
-    	bfs(visited, 0, 0, 0);
+    	bfs(visited);
     	
     	for(int i=0; i<n; i++) {
     		for(int j=0; j<m; j++) {
-    			if(board[i][j]==0 && !visited[i][j]) bfs(visited, 3, i, j);
+    			if(board[i][j]==0 && !visited[i][j]) board[i][j]=3;
     		}
     	}
     }
     
-    static void bfs(boolean[][] visited, int v, int sx, int sy) {
+    static void bfs(boolean[][] visited) {
     	Queue<int[]> q=new ArrayDeque<>();
-    	visited[sx][sy]=true;
-    	board[sx][sy]=v;
-    	q.offer(new int[] {sx, sy});
+    	visited[0][0]=true;
+    	board[0][0]=0;
+    	q.offer(new int[] {0, 0});
     	
     	while(!q.isEmpty()) {
     		int[] cur=q.poll();
@@ -95,19 +95,10 @@ public class Main {
     			
     			if(nx>=0 && ny>=0 && nx<n && ny<m && board[nx][ny]!=1 && !visited[nx][ny]) {
     				visited[nx][ny]=true;
-    				board[nx][ny]=v;
+    				board[nx][ny]=0;
     				q.offer(new int[] {nx, ny});
     			}
     		}
     	}
-    }
-    
-    static boolean exit() {
-    	for(int i=0; i<n; i++) {
-    		for(int j=0; j<m; j++) {
-    			if(board[i][j]==1) return false;
-    		}
-    	}
-    	return true;
     }
 }
