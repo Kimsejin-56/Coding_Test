@@ -58,7 +58,7 @@ public class Main {
     	Scanner sc=new Scanner(System.in);
     	n=sc.nextInt();
     	board=new int[n][n];
-    	t=0;
+    	t=1;
     	
     	k=sc.nextInt();
     	for(int i=0; i<k; i++) {
@@ -80,31 +80,30 @@ public class Main {
     	
     	while(true) {
     		head.crash=false;
-    		int tx=0, ty=0;
-    		if(!tails.isEmpty()) {
-    			tx=tails.get(tails.size()-1).x;
-    			ty=tails.get(tails.size()-1).y;
-    		}else {
-    			tx=head.x;
-    			ty=head.y;
-    		}
+    		
+    		Snake last=tails.isEmpty() ? head : tails.get(tails.size()-1);
+    		int tx=last.x;
+    		int ty=last.y;
     		
     		move();
     		if(exit()) break;
     		addTail(tx, ty);
+    		
+    		if(t==info.time) {
+        		if(info.dir.equals("D")) head.right();
+        		else head.left();
+            	
+        		if(!q.isEmpty())info=q.poll();
+        	}
+    		
     		t++;
     	}
     	
-    	System.out.println(t+1);
+    	System.out.println(t);
     }
     
     static void move() {
-    	if(t==info.time) {
-    		if(info.dir.equals("D")) head.right();
-    		else head.left();
-        	
-    		if(!q.isEmpty())info=q.poll();
-    	}
+    	
     	
     	int px=head.x;
     	int py=head.y;
